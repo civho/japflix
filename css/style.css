@@ -26,3 +26,11 @@ main {
 .offcanvas-top{
     height: fit-content;
 }
+
+.bi-star-fill {
+
+}
+
+.hidden { 
+    display: none;
+}
