@@ -4,10 +4,10 @@ let lista = [];
 
 
   function search(){
-    string = document.getElementById('inputBuscar').value
+    string = BUSCADOR.value
 
   li = document.getElementsByName('li')
-      console.log(li[0])
+     // console.log(li[0])
   for (i = 0; i < li.length; i++) {
     // console.log(li[i])
     if (li[i].getElementsByClassName('fs-5')[0].innerHTML.toLowerCase().indexOf(string) > -1 || 
@@ -49,7 +49,7 @@ function listar(){
   let content = '';
   for(movies of lista) {
     let genre = [];
-    console.log(typeof genre)
+    //console.log(typeof genre)
     for ( let name of movies.genres) { genre.push(name.name)}
     let id = movies.id
     
@@ -96,7 +96,7 @@ function listar(){
                       ${genre.join(' - ')}
                     </div>
                     <div class="col text-end ">
-                      <div class="dropdown mb-2">
+                      <div class="dropdown mb-2 me-2">
                         <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown">
                           info
                         </button>
