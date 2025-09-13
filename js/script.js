@@ -7,10 +7,13 @@ let lista = [];
     string = document.getElementById('inputBuscar').value
 
   li = document.getElementsByName('li')
-     // console.log(li)
+      console.log(li[0])
   for (i = 0; i < li.length; i++) {
     // console.log(li[i])
-    if (li[0].getElementsByClassName('hidden')[0].innerHTML.toLowerCase().indexOf(string) > -1 || li[i].getElementsByClassName('fs-5')[0].innerHTML.toLowerCase().indexOf(string) > -1 || li[i].getElementsByClassName('fs-5')[0].innerHTML.toLowerCase('text-muted').indexOf(string) > -1) {
+    if (li[i].getElementsByClassName('fs-5')[0].innerHTML.toLowerCase().indexOf(string) > -1 || 
+    li[i].getElementsByClassName('text-muted')[0].innerHTML.toLowerCase().indexOf(string) > -1 || 
+    li[i].getElementsByClassName('hidden')[0].innerHTML.toLowerCase().indexOf(string) > -1 || 
+    li[i].getElementsByClassName('hidden')[0].innerHTML.toLowerCase().indexOf(string) > -1) {
 
         li[i].style.display = ''
 
@@ -45,15 +48,23 @@ function stars(rating){
 function listar(){
   let content = '';
   for(movies of lista) {
-    let genre = '';
-    for ( let name of movies.genres) { genre = name.name }
+    let genre = [];
+    console.log(typeof genre)
+    for ( let name of movies.genres) { genre.push(name.name)}
+    let id = movies.id
+    
     let name = movies.title
     let oneliner = movies.tagline
     let overview = movies.overview
     let rating = movies.vote_average
+    let budget = movies.budget
+    let revenue = movies.revenue
+    let runtime = movies.runtime
+    let release = new Date(movies.release_date)
    
-    content += `<li name="li" class="list-group-item list-group-item-action list-group-item-dark">
-          <div class="hidden">${genre}' '${overview}</div>
+    content += `<li name="li" class="list-group-item list-group-item-action list-group-item-dark" data-bs-toggle="offcanvas" data-bs-target="#offcanvas${id}" aria-controls="offcanvas${id}">
+
+         <div class="hidden">${genre} ${overview}</div>
           <div class="row align-items-center justify-content-between">
               <div class="col">
                 <div class="row fs-5">
@@ -69,7 +80,37 @@ function listar(){
                   </div>
               </div>
           </div>
-        </li>`
+        </li>
+          <div class="offcanvas offcanvas-top" tabindex="-1" id="offcanvas${id}" aria-labelledby="offcanvas${id}">
+            <div class="offcanvas-header">
+              <h5 id="offcanvas${id}">${name}</h5>
+              <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <div class="data">
+              ${overview}
+              </div>    
+                </div>
+                <div class="row align-items-center">
+                    <div class="ms-2 data text-muted col">
+                      ${genre.join(' - ')}
+                    </div>
+                    <div class="col text-end ">
+                      <div class="dropdown mb-2">
+                        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown">
+                          info
+                        </button>
+                        <ul class="dropdown-menu custom-dropdown" aria-labelledby="dropdownMenuButton">
+                          <li class='list-group-item '>Release year: ${release.getFullYear()}</li>
+                          <li class='list-group-item '>Runtime: ${runtime} min</li>
+                          <li class='list-group-item '>Budget: $${budget}</li>
+                          <li class='list-group-item '>Revenue: $${revenue}</li>
+                        </ul>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        `
 
    
 
